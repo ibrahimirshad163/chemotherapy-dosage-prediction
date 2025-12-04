@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="utf-8">
+   <meta name="title" content="Meditex">
+   <meta property="fb:app_id" content="312" />
+   <meta property="og:type" content="Medical" />
+   <meta property="og:url" content="http://steelthemes.com/demo/Elango/meditex-final/" />
+   <meta property="og:title" content="Meditex">
+   <meta property="og:image" content="http://steelthemes.com/demo/Elango/meditex-final/assets/image/fbimg-210x210.jpg">
+   <meta property="og:description" content="Meditex is html 5 Template">
+   <meta name="full-screen" content="yes">
+   <meta name="theme-color" content="#568701">
+   <!-- Responsive -->
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+   <!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
+   <!--[if lt IE 9]><script src="js/respond.js"></script><![endif]-->
+   <title>Data Visualization | ChemoDose</title>
+   <link rel="stylesheet" type="text/css" href="../static/css/style.css">
+   <link rel="stylesheet" type="text/css" href="../static/css/responsive.css">
+   <link rel="stylesheet" type="text/css" href="../static/css/graphs.css">
+   <link rel="stylesheet" type="text/css" href="../static/fonts/font/flaticon.css">
+   <!-- Font Awesome -->
+   <link
+     rel="stylesheet"
+     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+     integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw=="
+     crossorigin="anonymous"
+     referrerpolicy="no-referrer"
+   />
+   <!-- Favicon -->
+   <link rel="icon" type="image/png" href="../static/image/fav/favicon-32x32.png" sizes="32x32">
+   <link rel="icon" type="image/png" href="../static/image/fav/favicon-16x16.png" sizes="16x16">
+</head>
+
+<body class="sbar_color_one">
+   <!--Start Preloader -->
+   <div class="preloader"></div>
+   <!--End Preloader -->
+   <div class="page-wapper home-page-one">
+      <header class="site-header" id="header-one">
+
+         <div class="navbar navbar-expand-lg bsnav bsnav-sticky bsnav-sticky-slide">
+            <div class="container">
+               <a class="navbar-brand" href="/home" style="display: flex; align-items: center; gap: 10px;">
+                  <img src="../static/image/logo.png" class="img-fluid" alt="img" style="height: 48px;">
+                  <h1 style="margin: 0; font-size: 40px;">
+                     Chemo<span style="color: rgb(133, 202, 30);">Dose</span>
+                  </h1>
+               </a>
+               <button class="navbar-toggler toggler-spring" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                 <span class="navbar-toggler-icon"></span>
+               </button>
+               <div class="collapse navbar-collapse" id="navbarNav">
+                  <ul class="navbar-nav navbar-mobile ml-auto ms-auto"><br><br>
+                     <li class="active">
+                        <a class="nav-link link_hd active" href="/home"> Prediction </a>
+                     </li>
+                     <li>
+                        <a class="nav-link link_hd" href="/graphs"> Graphs </a>
+                     </li>
+                     <li>
+                        <a class="nav-link link_hd" href="../static/Chemotherapy_Dosage_Prediction.html"> Notebook </a>
+                     </li>
+                     <li>
+                        <a class="nav-link link_hd" href="/"> LogOut </a>
+                     </li>
+                     <br><br><br>
+                  </ul>
+               </div>
+            </div>
+         </div>
+         <!--End Main Header -->
+      </header>
+      <!------main-content------>
+      <main class="main-content">
+         <!-----------------breadcrumb------------------------>
+         <section class="breadcrumb-section">
+            <div class="breadcrumb-banner">
+               <img src="../static/image/home9.jpg" alt="Banner Image" class="banner-image">
+               <div class="breadcrumb-content">
+                  <div class="breadcrumb-inner">
+                     <h2>Data Visualization</h2>
+                     <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                           <li class="breadcrumb-item"><a href="/">Home</a></li>
+                           <li class="breadcrumb-item"><a href="/home">Prediction</a></li>
+                           <li class="breadcrumb-item active" aria-current="page">Data Visualization</li>
+                        </ol>
+                     </nav>
+                  </div>
+               </div>
+            </div>
+         </section>
+
+         <!--------Data Visualization Section-------->
+         <section class="visualization-section pages">
+            <div class="container">
+               <div class="row justify-content-center">
+                  <div class="col-lg-8 text-center">
+                     <div class="section-title">
+                        <h2>Model Performance & Analysis</h2>
+                        <div class="divider mx-auto my-4"></div>
+                        <p>Explore comprehensive data visualizations and performance metrics of our CNN+GRU chemotherapy dosage prediction model.</p>
+                     </div>
+                  </div>
+               </div>
+
+               <div class="row">
+                  <!-- Distribution of Dosage -->
+                  <div class="col-lg-4 col-md-6 mb-4">
+                     <div class="viz-card">
+                        <div class="viz-card-header">
+                           <i class="fas fa-chart-bar"></i>
+                           <h4>Distribution of Dosage</h4>
+                        </div>
+                        <div class="viz-card-image-container" data-image="../static/download.png" data-title="Distribution of Dosage">
+                           <div class="viz-card-image">
+                              <img src="../static/download.png" alt="Distribution of Dosage">
+                           </div>
+                           <div class="zoom-overlay">
+                              <i class="fas fa-search-plus"></i>
+                              <span>Click to Zoom</span>
+                           </div>
+                        </div>
+                        <div class="viz-card-content">
+                           <p>Visual representation of chemotherapy dosage distribution across the dataset, showing the frequency and spread of dosage values.</p>
+                        </div>
+                     </div>
+                  </div>
+
+                  <!-- Pearson Correlation Matrix -->
+                  <div class="col-lg-4 col-md-6 mb-4">
+                     <div class="viz-card">
+                        <div class="viz-card-header">
+                           <i class="fas fa-project-diagram"></i>
+                           <h4>Pearson Correlation Matrix</h4>
+                        </div>
+                        <div class="viz-card-image-container" data-image="../static/download (1).png" data-title="Pearson Correlation Matrix">
+                           <div class="viz-card-image">
+                              <img src="../static/download (1).png" alt="Pearson Correlation Matrix">
+                           </div>
+                           <div class="zoom-overlay">
+                              <i class="fas fa-search-plus"></i>
+                              <span>Click to Zoom</span>
+                           </div>
+                        </div>
+                        <div class="viz-card-content">
+                           <p>Heatmap showing the correlation relationships between different features and their impact on dosage prediction.</p>
+                        </div>
+                     </div>
+                  </div>
+
+                  <!-- MAE -->
+                  <div class="col-lg-4 col-md-6 mb-4">
+                     <div class="viz-card">
+                        <div class="viz-card-header">
+                           <i class="fas fa-ruler"></i>
+                           <h4>MAE</h4>
+                        </div>
+                        <div class="viz-card-image-container" data-image="../static/download (2).png" data-title="Mean Absolute Error">
+                           <div class="viz-card-image">
+                              <img src="../static/download (2).png" alt="Mean Absolute Error">
+                           </div>
+                           <div class="zoom-overlay">
+                              <i class="fas fa-search-plus"></i>
+                              <span>Click to Zoom</span>
+                           </div>
+                        </div>
+                        <div class="viz-card-content">
+                           <p>Mean Absolute Error metric measuring the average magnitude of errors in dosage predictions without considering direction.</p>
+                        </div>
+                     </div>
+                  </div>
+
+                  <!-- RMSE -->
+                  <div class="col-lg-4 col-md-6 mb-4">
+                     <div class="viz-card">
+                        <div class="viz-card-header">
+                           <i class="fas fa-chart-line"></i>
+                           <h4>RMSE</h4>
+                        </div>
+                        <div class="viz-card-image-container" data-image="../static/download (3).png" data-title="Root Mean Square Error">
+                           <div class="viz-card-image">
+                              <img src="../static/download (3).png" alt="Root Mean Square Error">
+                           </div>
+                           <div class="zoom-overlay">
+                              <i class="fas fa-search-plus"></i>
+                              <span>Click to Zoom</span>
+                           </div>
+                        </div>
+                        <div class="viz-card-content">
+                           <p>Root Mean Square Error providing a measure of prediction accuracy, with higher weight on larger errors.</p>
+                        </div>
+                     </div>
+                  </div>
+
+                  <!-- MAPE -->
+                  <div class="col-lg-4 col-md-6 mb-4">
+                     <div class="viz-card">
+                        <div class="viz-card-header">
+                           <i class="fas fa-percentage"></i>
+                           <h4>MAPE</h4>
+                        </div>
+                        <div class="viz-card-image-container" data-image="../static/download (4).png" data-title="Mean Absolute Percentage Error">
+                           <div class="viz-card-image">
+                              <img src="../static/download (4).png" alt="Mean Absolute Percentage Error">
+                           </div>
+                           <div class="zoom-overlay">
+                              <i class="fas fa-search-plus"></i>
+                              <span>Click to Zoom</span>
+                           </div>
+                        </div>
+                        <div class="viz-card-content">
+                           <p>Mean Absolute Percentage Error expressing prediction accuracy as a percentage, useful for understanding relative errors.</p>
+                        </div>
+                     </div>
+                  </div>
+
+                  <!-- R2-Score -->
+                  <div class="col-lg-4 col-md-6 mb-4">
+                     <div class="viz-card">
+                        <div class="viz-card-header">
+                           <i class="fas fa-bullseye"></i>
+                           <h4>R2-Score</h4>
+                        </div>
+                        <div class="viz-card-image-container" data-image="../static/download (5).png" data-title="R2 Score">
+                           <div class="viz-card-image">
+                              <img src="../static/download (5).png" alt="R2 Score">
+                           </div>
+                           <div class="zoom-overlay">
+                              <i class="fas fa-search-plus"></i>
+                              <span>Click to Zoom</span>
+                           </div>
+                        </div>
+                        <div class="viz-card-content">
+                           <p>Coefficient of determination measuring how well the model explains the variance in dosage predictions.</p>
+                        </div>
+                     </div>
+                  </div>
+
+                  <!-- SHAP-XAI -->
+                  <div class="col-lg-4 col-md-6 mb-4">
+                     <div class="viz-card">
+                        <div class="viz-card-header">
+                           <i class="fas fa-brain"></i>
+                           <h4>SHAP-XAI</h4>
+                        </div>
+                        <div class="viz-card-image-container" data-image="../static/download (6).png" data-title="SHAP Explainable AI">
+                           <div class="viz-card-image">
+                              <img src="../static/download (6).png" alt="SHAP Explainable AI">
+                           </div>
+                           <div class="zoom-overlay">
+                              <i class="fas fa-search-plus"></i>
+                              <span>Click to Zoom</span>
+                           </div>
+                        </div>
+                        <div class="viz-card-content">
+                           <p>SHAP (SHapley Additive exPlanations) values providing interpretable insights into feature importance and model decisions.</p>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </section>
+
+         <!-- Image Zoom Modal -->
+         <div id="imageModal" class="image-modal">
+            <span class="modal-close">&times;</span>
+            <img class="modal-content" id="modalImage">
+            <div class="modal-caption"></div>
+         </div>
+
+         <div class="footer-last home-one">
+            <div class="container">
+               <div class="row clearfix">
+                  <div class="col-lg-12">
+                     <div class="text-center">
+                        <p>© 2025 <span>ChemoDose.</span> All rights reserved.</p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+
+      </main>
+   </div>
+   <!-----------------------------------script-------------------------------------->
+   <script src="../static/js/jquery-3.3.1.min.js"></script>
+   <script src="../static/js/popper.min.js"></script>
+   <script src="../static/js/bootstrap.min.js"></script>
+   <script src="../static/js/bsnav.min.js"></script>
+   <script src="../static/js/jquery-ui.js"></script>
+   <script src="../static/js/owl.js"></script>
+   <script src="../static/js/isotope.min.js"></script>
+   <!---smooth-scrool-->
+   <script src="../static/js/SmoothScroll.min.js"></script>
+   <script src="../static/js/validator.min.js"></script>
+   <script src="../static/js/contact.js"></script>
+   <script src="../static/js/script.js"></script>
+   <script src="../static/js/navbar.js"></script>
+
+   <!--Google Map APi Key-->
+   <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAHzPSV2jshbjI8fqnC_C4L08ffnj5EN3A"></script>
+   <script src="../static/js/gmaps.js"></script>
+   <script src="../static/js/map-script.js"></script>
+   <script>
+      // Image Zoom Functionality
+      document.addEventListener('DOMContentLoaded', function() {
+         const modal = document.getElementById('imageModal');
+         const modalImg = document.getElementById('modalImage');
+         const modalCaption = document.querySelector('.modal-caption');
+         const closeBtn = document.querySelector('.modal-close');
+         const imageContainers = document.querySelectorAll('.viz-card-image-container');
+
+         // Open modal on container click (image or overlay)
+         imageContainers.forEach(function(container) {
+            container.addEventListener('click', function(e) {
+               e.preventDefault();
+               e.stopPropagation();
+               const imageSrc = this.getAttribute('data-image');
+               const imageTitle = this.getAttribute('data-title');
+               
+               if (imageSrc) {
+                  modal.style.display = 'block';
+                  modalImg.src = imageSrc;
+                  modalImg.alt = imageTitle;
+                  modalCaption.textContent = imageTitle;
+                  document.body.style.overflow = 'hidden'; // Prevent background scrolling
+               }
+            });
+         });
+
+         // Close modal
+         if (closeBtn) {
+            closeBtn.addEventListener('click', function() {
+               modal.style.display = 'none';
+               document.body.style.overflow = 'auto'; // Restore scrolling
+            });
+         }
+
+         // Close modal when clicking outside the image
+         modal.addEventListener('click', function(e) {
+            if (e.target === modal || e.target.classList.contains('modal-close')) {
+               modal.style.display = 'none';
+               document.body.style.overflow = 'auto'; // Restore scrolling
+            }
+         });
+
+         // Close modal with Escape key
+         document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.style.display === 'block') {
+               modal.style.display = 'none';
+               document.body.style.overflow = 'auto'; // Restore scrolling
+            }
+         });
+      });
+   </script>
+
+
+   <!--End Google Map APi-->
+</body>
+
+</html>

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="title" content="ChemoDose - Prediction Result" />
+    <meta property="og:type" content="Medical" />
+    <meta property="og:title" content="Chemotherapy Dosage Prediction Result" />
+    <meta property="og:description" content="Predicted chemotherapy dosage based on patient data" />
+    <meta name="full-screen" content="yes" />
+    <meta name="theme-color" content="#568701" />
+    <!-- Responsive -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <title>Prediction Result | ChemoDose</title>
+    <link rel="stylesheet" type="text/css" href="../static/css/style.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="../static/css/responsive.css"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="../static/css/prediction-form.css"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="../static/css/result.css"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="../static/fonts/font/flaticon.css"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="../static/image/fav/favicon-32x32.png"
+      sizes="32x32"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="../static/image/fav/favicon-16x16.png"
+      sizes="16x16"
+    />
+  </head>
+
+  <body class="sbar_color_one">
+    <!--Start Preloader -->
+    <div class="preloader"></div>
+    <!--End Preloader -->
+    <div class="page-wapper home-page-one">
+      <header class="site-header" id="header-one">
+        <div
+          class="navbar navbar-expand-lg bsnav bsnav-sticky bsnav-sticky-slide"
+        >
+          <div class="container">
+            <a
+              class="navbar-brand"
+              href="/home"
+              style="display: flex; align-items: center; gap: 10px"
+            >
+              <img
+                src="../static/image/logo.png"
+                class="img-fluid"
+                alt="img"
+                style="height: 48px"
+              />
+              <h1 style="margin: 0; font-size: 40px">
+                Chemo<span style="color: rgb(133, 202, 30)">Dose</span>
+              </h1>
+            </a>
+            <button class="navbar-toggler toggler-spring" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+              <ul class="navbar-nav navbar-mobile ml-auto ms-auto">
+                <br /><br />
+                <li class="active">
+                  <a class="nav-link link_hd active" href="/home">
+                    Prediction
+                  </a>
+                </li>
+                <li>
+                  <a class="nav-link link_hd" href="/graphs"> Graphs </a>
+                </li>
+                <li>
+                  <a class="nav-link link_hd" href="../static/Chemotherapy_Dosage_Prediction.html"> Notebook </a>
+                </li>
+                <li>
+                  <a class="nav-link link_hd" href="/"> LogOut </a>
+                </li>
+                <br /><br /><br />
+              </ul>
+            </div>
+          </div>
+        </div>
+        <!--End Main Header -->
+      </header>
+
+      <!------main-content------>
+      <main class="main-content">
+        <!-- Result Header Section -->
+        <section class="result-header-section">
+          <div class="container">
+            <div class="result-header">
+              <div class="result-icon">
+                <i class="fas fa-check-circle"></i>
+              </div>
+              <h1>Prediction Complete</h1>
+              <p>Your chemotherapy dosage prediction has been generated successfully</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Main Result Section -->
+        <section class="result-main-section">
+          <div class="container">
+            <div class="row">
+              <!-- Main Prediction Card -->
+              <div class="col-lg-12">
+                <div class="result-card main-prediction-card">
+                  <div class="card-header">
+                    <h2>
+                      <i class="fas fa-capsules"></i> Predicted Dosage
+                    </h2>
+                  </div>
+                  <div class="card-body">
+                    {% if error %}
+                    <div class="error-message">
+                      <i class="fas fa-exclamation-triangle"></i>
+                      <p>{{ error }}</p>
+                    </div>
+                    {% else %}
+                    <div class="dosage-display">
+                      <div class="dosage-value">{{ prediction_text }}</div>
+                      <div class="dosage-label">Recommended Chemotherapy Dosage</div>
+                    </div>
+                    
+                    <div class="dosage-analysis">
+                      {% if dosage_level == "Low" %}
+                      <div class="analysis-badge low-dosage">
+                        <i class="fas fa-info-circle"></i> Low Dosage Range (&lt; 200 mg/m²)
+                      </div>
+                      <p class="analysis-text">
+                        This dosage falls in the lower range, which may indicate a conservative approach suitable for patients with higher sensitivity, comorbidities, or those requiring a gentler treatment protocol. This range is typically used for elderly patients, those with compromised organ function, or when managing treatment-related toxicities.
+                      </p>
+                      {% elif dosage_level == "Moderate" %}
+                      <div class="analysis-badge moderate-dosage">
+                        <i class="fas fa-check-circle"></i> Moderate Dosage Range (200-400 mg/m²)
+                      </div>
+                      <p class="analysis-text">
+                        This dosage represents a standard therapeutic range, balancing efficacy with manageable side effects for most patients. This is the most commonly prescribed range and provides optimal balance between treatment effectiveness and patient tolerance.
+                      </p>
+                      {% else %}
+                      <div class="analysis-badge high-dosage">
+                        <i class="fas fa-exclamation-circle"></i> High Dosage Range (≥ 400 mg/m²)
+                      </div>
+                      <p class="analysis-text">
+                        This dosage is in the higher range. Close monitoring is essential to ensure patient safety and manage potential side effects. High-dose chemotherapy requires intensive supportive care, frequent monitoring, and may be indicated for aggressive cancers or specific treatment protocols.
+                      </p>
+                      {% endif %}
+                    </div>
+                    {% endif %}
+                  </div>
+                </div>
+
+                <!-- Model Explanation Cards -->
+                {% if lime_img or shap_img %}
+                <div class="result-card explanation-card">
+                  <div class="card-header">
+                    <h2>
+                      <i class="fas fa-chart-bar"></i> Model Explanation & Feature Importance
+                    </h2>
+                  </div>
+                  <div class="card-body">
+                    <div class="explanation-grid">
+                      {% if lime_img %}
+                      <div class="explanation-item">
+                        <h3><i class="fas fa-lightbulb"></i> LIME Explanation</h3>
+                        <p class="explanation-desc">Local Interpretable Model-agnostic Explanations showing feature contributions to this prediction</p>
+                        <div class="explanation-image">
+                          <img src="/plots/{{ lime_img }}" alt="LIME Explanation" class="img-fluid zoomable-image" onclick="openImageModal(this.src, this.alt)">
+                        </div>
+                      </div>
+                      {% endif %}
+                      {% if shap_img %}
+                      <div class="explanation-item">
+                        <h3><i class="fas fa-project-diagram"></i> SHAP Feature Importance</h3>
+                        <p class="explanation-desc">SHapley Additive exPlanations showing the importance of each feature in the model</p>
+                        <div class="explanation-image">
+                          <img src="/plots/{{ shap_img }}" alt="SHAP Explanation" class="img-fluid zoomable-image" onclick="openImageModal(this.src, this.alt)">
+                        </div>
+                      </div>
+                      {% endif %}
+                      <!-- Model Performance Metrics -->
+                      <div class="explanation-item">
+                        <h3><i class="fas fa-chart-line"></i> MAE by the Model</h3>
+                        <p class="explanation-desc">Mean Absolute Error (MAE) visualization showing the average magnitude of errors in predictions</p>
+                        <div class="explanation-image">
+                          <img src="{{ url_for('static', filename='download (2).png') }}" alt="MAE by the Model" class="img-fluid zoomable-image" onclick="openImageModal(this.src, this.alt)">
+                        </div>
+                      </div>
+                      <div class="explanation-item">
+                        <h3><i class="fas fa-chart-area"></i> RMSE by the Model</h3>
+                        <p class="explanation-desc">Root Mean Square Error (RMSE) visualization showing the standard deviation of prediction errors</p>
+                        <div class="explanation-image">
+                          <img src="{{ url_for('static', filename='download (3).png') }}" alt="RMSE by the Model" class="img-fluid zoomable-image" onclick="openImageModal(this.src, this.alt)">
+                        </div>
+                      </div>
+                      <div class="explanation-item">
+                        <h3><i class="fas fa-chart-pie"></i> R² by the Model</h3>
+                        <p class="explanation-desc">Coefficient of Determination (R²) visualization showing the proportion of variance explained by the model</p>
+                        <div class="explanation-image">
+                          <img src="{{ url_for('static', filename='download (5).png') }}" alt="R2 by the Model" class="img-fluid zoomable-image" onclick="openImageModal(this.src, this.alt)">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                {% else %}
+                <!-- Model Performance Metrics (when LIME/SHAP not available) -->
+                <div class="result-card explanation-card">
+                  <div class="card-header">
+                    <h2>
+                      <i class="fas fa-chart-bar"></i> Model Performance Metrics
+                    </h2>
+                  </div>
+                  <div class="card-body">
+                    <div class="explanation-grid">
+                      <div class="explanation-item">
+                        <h3><i class="fas fa-chart-line"></i> MAE by the Model</h3>
+                        <p class="explanation-desc">Mean Absolute Error (MAE) visualization showing the average magnitude of errors in predictions</p>
+                        <div class="explanation-image">
+                          <img src="{{ url_for('static', filename='download (2).png') }}" alt="MAE by the Model" class="img-fluid zoomable-image" onclick="openImageModal(this.src, this.alt)">
+                        </div>
+                      </div>
+                      <div class="explanation-item">
+                        <h3><i class="fas fa-chart-area"></i> RMSE by the Model</h3>
+                        <p class="explanation-desc">Root Mean Square Error (RMSE) visualization showing the standard deviation of prediction errors</p>
+                        <div class="explanation-image">
+                          <img src="{{ url_for('static', filename='download (3).png') }}" alt="RMSE by the Model" class="img-fluid zoomable-image" onclick="openImageModal(this.src, this.alt)">
+                        </div>
+                      </div>
+                      <div class="explanation-item">
+                        <h3><i class="fas fa-chart-pie"></i> R² by the Model</h3>
+                        <p class="explanation-desc">Coefficient of Determination (R²) visualization showing the proportion of variance explained by the model</p>
+                        <div class="explanation-image">
+                          <img src="{{ url_for('static', filename='download (5).png') }}" alt="R2 by the Model" class="img-fluid zoomable-image" onclick="openImageModal(this.src, this.alt)">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                {% endif %}
+              </div>
+            </div>
+
+            <!-- Safety Guidelines, Recommendations, and Important Notes Cards -->
+            <div class="row">
+              <div class="col-lg-4">
+                <!-- Safety Information Card -->
+                <div class="result-card safety-card">
+                  <div class="card-header">
+                    <h3>
+                      <i class="fas fa-shield-alt"></i> Safety Guidelines
+                    </h3>
+                  </div>
+                  <div class="card-body">
+                    <ul class="safety-list">
+                      {% if dosage_level == "Low" %}
+                      <li>
+                        <i class="fas fa-check"></i>
+                        Standard blood count monitoring (weekly)
+                      </li>
+                      <li>
+                        <i class="fas fa-check"></i>
+                        Monitor for signs of infection
+                      </li>
+                      <li>
+                        <i class="fas fa-check"></i>
+                        Maintain adequate hydration
+                      </li>
+                      <li>
+                        <i class="fas fa-check"></i>
+                        Report any unusual symptoms
+                      </li>
+                      <li>
+                        <i class="fas fa-check"></i>
+                        Follow standard dietary guidelines
+                      </li>
+                      <li>
+                        <i class="fas fa-check"></i>
+                        Regular follow-up appointments
+                      </li>
+                      {% elif dosage_level == "Moderate" %}
+                      <li>
+                        <i class="fas fa-check"></i>
+                        Enhanced blood count monitoring (2-3 times/week)
+                      </li>
+                      <li>
+                        <i class="fas fa-check"></i>
+                        Close watch for signs of infection
+                      </li>
+                      <li>
+                        <i class="fas fa-check"></i>
+                        Maintain optimal hydration levels
+                      </li>
+                      <li>
+                        <i class="fas fa-check"></i>
+                        Report any unusual symptoms immediately
+                      </li>
+                      <li>
+                        <i class="fas fa-check"></i>
+                        Follow nutritional support recommendations
+                      </li>
+                      <li>
+                        <i class="fas fa-check"></i>
+                        Monitor liver and kidney function
+                      </li>
+                      <li>
+                        <i class="fas fa-check"></i>
+                        Regular follow-up appointments (bi-weekly)
+                      </li>
+                      {% else %}
+                      <li>
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <strong>Intensive blood count monitoring (daily initially)</strong>
+                      </li>
+                      <li>
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <strong>High alert for signs of infection</strong>
+                      </li>
+                      <li>
+                        <i class="fas fa-check"></i>
+                        Aggressive hydration management
+                      </li>
+                      <li>
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <strong>Immediate reporting of any symptoms</strong>
+                      </li>
+                      <li>
+                        <i class="fas fa-check"></i>
+                        Intensive nutritional support required
+                      </li>
+                      <li>
+                        <i class="fas fa-check"></i>
+                        Frequent liver, kidney, and cardiac monitoring
+                      </li>
+                      <li>
+                        <i class="fas fa-check"></i>
+                        Consider hospitalization for first cycle
+                      </li>
+                      <li>
+                        <i class="fas fa-check"></i>
+                        Weekly follow-up appointments mandatory
+                      </li>
+                      {% endif %}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4">
+                <!-- Recommendations Card -->
+                <div class="result-card recommendations-card">
+                  <div class="card-header">
+                    <h3>
+                      <i class="fas fa-lightbulb"></i> Recommendations
+                    </h3>
+                  </div>
+                  <div class="card-body">
+                    {% if dosage_level == "Low" %}
+                    <div class="recommendation-item">
+                      <i class="fas fa-stethoscope"></i>
+                      <div>
+                        <strong>Medical Consultation</strong>
+                        <p>Review this prediction with your oncologist. Low dosage may be appropriate for patients with comorbidities or sensitivity.</p>
+                      </div>
+                    </div>
+                    <div class="recommendation-item">
+                      <i class="fas fa-chart-line"></i>
+                      <div>
+                        <strong>Standard Monitoring</strong>
+                        <p>Regular monitoring is sufficient. Track patient response and adjust as needed based on tolerance.</p>
+                      </div>
+                    </div>
+                    <div class="recommendation-item">
+                      <i class="fas fa-heartbeat"></i>
+                      <div>
+                        <strong>Supportive Care</strong>
+                        <p>Standard supportive care measures should be adequate. Focus on maintaining quality of life.</p>
+                      </div>
+                    </div>
+                    <div class="recommendation-item">
+                      <i class="fas fa-file-medical"></i>
+                      <div>
+                        <strong>Documentation</strong>
+                        <p>Keep records of all treatments, responses, and any side effects for future reference.</p>
+                      </div>
+                    </div>
+                    {% elif dosage_level == "Moderate" %}
+                    <div class="recommendation-item">
+                      <i class="fas fa-stethoscope"></i>
+                      <div>
+                        <strong>Medical Consultation</strong>
+                        <p>Discuss this prediction with your oncologist. This is a standard therapeutic range with good efficacy-toxicity balance.</p>
+                      </div>
+                    </div>
+                    <div class="recommendation-item">
+                      <i class="fas fa-chart-line"></i>
+                      <div>
+                        <strong>Enhanced Monitoring</strong>
+                        <p>Monitor patient response closely. Adjust dosage if needed based on tolerance and efficacy.</p>
+                      </div>
+                    </div>
+                    <div class="recommendation-item">
+                      <i class="fas fa-heartbeat"></i>
+                      <div>
+                        <strong>Supportive Care</strong>
+                        <p>Provide adequate supportive care including anti-emetics, hydration, and nutritional support.</p>
+                      </div>
+                    </div>
+                    <div class="recommendation-item">
+                      <i class="fas fa-file-medical"></i>
+                      <div>
+                        <strong>Documentation</strong>
+                        <p>Maintain detailed records of treatments, responses, and side effects for optimal care management.</p>
+                      </div>
+                    </div>
+                    {% else %}
+                    <div class="recommendation-item">
+                      <i class="fas fa-exclamation-triangle"></i>
+                      <div>
+                        <strong>Urgent Medical Consultation</strong>
+                        <p><strong>High-dose chemotherapy requires immediate oncologist review.</strong> Ensure patient is suitable for intensive treatment.</p>
+                      </div>
+                    </div>
+                    <div class="recommendation-item">
+                      <i class="fas fa-chart-line"></i>
+                      <div>
+                        <strong>Intensive Monitoring</strong>
+                        <p><strong>Daily monitoring required initially.</strong> Track all vital signs, blood counts, and organ function closely.</p>
+                      </div>
+                    </div>
+                    <div class="recommendation-item">
+                      <i class="fas fa-hospital"></i>
+                      <div>
+                        <strong>Hospitalization Consideration</strong>
+                        <p>Consider hospitalization for first cycle or if patient has risk factors. Ensure 24/7 medical support available.</p>
+                      </div>
+                    </div>
+                    <div class="recommendation-item">
+                      <i class="fas fa-heartbeat"></i>
+                      <div>
+                        <strong>Aggressive Supportive Care</strong>
+                        <p>Intensive supportive care including growth factors, transfusions, and infection prophylaxis may be needed.</p>
+                      </div>
+                    </div>
+                    <div class="recommendation-item">
+                      <i class="fas fa-file-medical"></i>
+                      <div>
+                        <strong>Comprehensive Documentation</strong>
+                        <p>Maintain detailed medical records. Document all parameters, responses, and adverse events meticulously.</p>
+                      </div>
+                    </div>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4">
+                <!-- Important Notes Card -->
+                <div class="result-card notes-card">
+                  <div class="card-header">
+                    <h3>
+                      <i class="fas fa-exclamation-triangle"></i> Important Notes
+                    </h3>
+                  </div>
+                  <div class="card-body">
+                    <p class="note-text">
+                      <strong>Disclaimer:</strong> This prediction is generated by an AI model and should be used as a reference tool. All dosage decisions must be made by qualified medical professionals based on comprehensive patient evaluation.
+                    </p>
+                    <p class="note-text">
+                      Individual patient factors, lab results, and clinical judgment should always take precedence over automated predictions.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="result-actions">
+              <a href="/home" class="theme-btn action-btn">
+                <i class="fas fa-redo"></i> New Prediction
+              </a>
+              <button onclick="window.print()" class="theme-btn action-btn btn-secondary">
+                <i class="fas fa-print"></i> Print Results
+              </button>
+              <a href="/" class="theme-btn action-btn btn-secondary">
+                <i class="fas fa-home"></i> Back to Home
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <div class="footer-last home-one">
+        <div class="container">
+          <div class="row clearfix">
+            <div class="col-lg-12">
+              <div class="text-center">
+                <p>© 2025 <span>ChemoDose.</span> All rights reserved.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image Zoom Modal -->
+    <div id="imageModal" class="image-modal">
+      <span class="modal-close" onclick="closeImageModal()">&times;</span>
+      <img class="modal-content" id="modalImage">
+      <div class="modal-caption" id="modalCaption"></div>
+    </div>
+
+    <!-----------------------------------script-------------------------------------->
+    <script src="../static/js/jquery-3.3.1.min.js"></script>
+    <script src="../static/js/popper.min.js"></script>
+    <script src="../static/js/bootstrap.min.js"></script>
+    <script src="../static/js/bsnav.min.js"></script>
+    <script src="../static/js/jquery-ui.js"></script>
+    <script src="../static/js/owl.js"></script>
+    <script src="../static/js/isotope.min.js"></script>
+    <!---smooth-scrool-->
+    <script src="../static/js/SmoothScroll.min.js"></script>
+    <script src="../static/js/validator.min.js"></script>
+    <script src="../static/js/contact.js"></script>
+    <script src="../static/js/script.js"></script>
+    <script src="../static/js/navbar.js"></script>
+    
+    <!-- Image Zoom Modal Script -->
+    <script>
+      function openImageModal(src, alt) {
+        var modal = document.getElementById("imageModal");
+        var modalImg = document.getElementById("modalImage");
+        var captionText = document.getElementById("modalCaption");
+        
+        modal.style.display = "flex";
+        modalImg.src = src;
+        captionText.innerHTML = alt;
+        
+        // Prevent body scroll when modal is open
+        document.body.style.overflow = "hidden";
+      }
+      
+      function closeImageModal() {
+        var modal = document.getElementById("imageModal");
+        modal.style.display = "none";
+        
+        // Restore body scroll
+        document.body.style.overflow = "auto";
+      }
+      
+      // Close modal when clicking outside the image
+      window.onclick = function(event) {
+        var modal = document.getElementById("imageModal");
+        if (event.target == modal) {
+          closeImageModal();
+        }
+      }
+      
+      // Close modal with Escape key
+      document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+          closeImageModal();
+        }
+      });
+    </script>
+  </body>
+</html>
+

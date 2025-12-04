@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Chemotherapy Dosage Prediction</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f6f8fb; padding: 24px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 24px; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        input, select { width: 100%; padding: 10px; margin-top: 6px; margin-bottom: 12px; border-radius: 6px; border: 1px solid #ccc; }
+        button { padding: 12px 18px; background: #007bff; color: white; border: none; border-radius: 8px; cursor: pointer; }
+        .result { margin-top: 14px; padding: 14px; background: #e6ffed; border-left: 4px solid #2f9e44; font-weight: 600; }
+        .plots { margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap; }
+        .plot { flex: 1 1 420px; background: #fff; border: 1px solid #eee; padding: 12px; border-radius: 8px; text-align: center; }
+        img.plot-img { width: 100%; height: auto; border-radius: 6px; }
+        label.small { font-size: 12px; color: #555; }
+        .input-row { margin-bottom: 6px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Chemotherapy Dosage Prediction</h2>
+
+        <form action="/predict" method="post">
+            <div class="grid">
+                <div>
+                    <label>Age</label>
+                    <input type="number" step="any" name="Age" placeholder="Age" required>
+
+                    <label>BMI</label>
+                    <input type="number" step="any" name="BMI" placeholder="BMI" required>
+
+                    <label>Tumor_Size</label>
+                    <input type="number" step="any" name="Tumor_Size" placeholder="Tumor Size" required>
+
+                    <label>Cycles_Completed</label>
+                    <input type="number" step="any" name="Cycles_Completed" placeholder="Cycles Completed" required>
+
+                    <label>Nausea_Severity</label>
+                    <input type="number" step="any" name="Nausea_Severity" placeholder="Nausea Severity" required>
+                </div>
+
+                <div>
+                    <label>Genetic_Mutation (encoded)</label>
+                    <input type="number" step="any" name="Genetic_Mutation" placeholder="Genetic Mutation (encoded)" required>
+
+                    <label>Tumor_Stage (encoded)</label>
+                    <input type="number" step="any" name="Tumor_Stage" placeholder="Tumor Stage (encoded)" required>
+
+                    <label>Metastasis_Status (encoded)</label>
+                    <input type="number" step="any" name="Metastasis_Status" placeholder="Metastasis (encoded)" required>
+
+                    <label>Chemotherapy_Regimen (encoded)</label>
+                    <input type="number" step="any" name="Chemotherapy_Regimen" placeholder="Chemo Regimen (encoded)" required>
+
+                    <label>Tumor_Response (encoded)</label>
+                    <input type="number" step="any" name="Tumor_Response" placeholder="Tumor Response (encoded)" required>
+                </div>
+            </div>
+
+            <button type="submit">Predict Dosage</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result">{{ prediction_text }}</div>
+        {% endif %}
+
+        {% if dosage_level %}
+        <div class="result" style="background:#fff3cd; border-left:4px solid #f0ad4e;">
+            Dosage Level: <strong>{{ dosage_level }}</strong>
+        </div>
+        {% endif %}
+  
+        <div class="plots">
+            {% if lime_img %}
+            <div class="plot">
+                <h4>LIME Explanation</h4>
+                <img class="plot-img" src="{{ url_for('plots', filename=lime_img) }}" alt="LIME explanation">
+            </div>
+            {% endif %}
+
+            {% if shap_img %}
+            <div class="plot">
+                <h4>SHAP Feature Importance</h4>
+                <img class="plot-img" src="{{ url_for('plots', filename=shap_img) }}" alt="SHAP importance">
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
